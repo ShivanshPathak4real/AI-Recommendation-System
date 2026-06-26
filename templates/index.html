@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CourseAI — AI-Powered Course Recommender</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ======================================================
+       BACKGROUND ORBS (ambient glow decorations)
+  ====================================================== -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ======================================================
+       HEADER / NAV
+  ====================================================== -->
+  <header class="site-header">
+    <nav class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Course<span class="accent">AI</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works" class="nav-link">How it works</a>
+        <a href="#recommender" class="nav-link nav-cta">Try it free →</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ======================================================
+         HERO SECTION
+    ====================================================== -->
+    <section class="hero-section">
+      <div class="hero-inner">
+
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          AI-Powered · Content-Based Filtering · 200+ Courses
+        </div>
+
+        <h1 class="hero-title">
+          Your next skill,<br />
+          <span class="gradient-text">intelligently found.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Tell us what you want to learn. CourseAI analyses your interests
+          using TF-IDF and Cosine Similarity to surface the courses that
+          matter most — no guesswork, no noise.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">200+</span>
+            <span class="stat-label">Curated Courses</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">16</span>
+            <span class="stat-label">Categories</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Offline AI</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         HOW IT WORKS
+    ====================================================== -->
+    <section class="how-section" id="how-it-works">
+      <div class="section-inner">
+        <h2 class="section-title">How the AI works</h2>
+        <p class="section-subtitle">Four steps from raw text to ranked recommendations</p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon">✍️</div>
+            <h3 class="step-title">You type interests</h3>
+            <p class="step-desc">Enter topics like "Python Machine Learning" or "Web Development React".</p>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon">🧹</div>
+            <h3 class="step-title">Text is cleaned</h3>
+            <p class="step-desc">Lowercasing, punctuation removal, and stopword filtering prepare your query.</p>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon">📐</div>
+            <h3 class="step-title">TF-IDF vectorisation</h3>
+            <p class="step-desc">Both query and course corpus are encoded into high-dimensional numeric vectors.</p>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <div class="step-icon">🎯</div>
+            <h3 class="step-title">Cosine similarity ranking</h3>
+            <p class="step-desc">Similarity scores are computed and courses ranked by closeness to your query.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         RECOMMENDER INPUT
+    ====================================================== -->
+    <section class="recommender-section" id="recommender">
+      <div class="section-inner">
+
+        <div class="recommender-card glass-card">
+          <div class="recommender-header">
+            <h2 class="recommender-title">Find your perfect course</h2>
+            <p class="recommender-subtitle">
+              Describe what you want to learn — keywords, topics, or skills.
+            </p>
+          </div>
+
+          <form id="recommendForm" class="input-form" novalidate>
+
+            <div class="input-group">
+              <label class="input-label" for="interests">
+                <i class="ph ph-magnifying-glass"></i>
+                Your learning interests
+              </label>
+              <div class="textarea-wrapper">
+                <textarea
+                  id="interests"
+                  name="interests"
+                  class="interest-input"
+                  placeholder="e.g. Python, Machine Learning, Data Science …"
+                  rows="3"
+                  maxlength="500"
+                  autocomplete="off"
+                  spellcheck="false"
+                ></textarea>
+                <div class="char-counter" id="charCounter">0 / 500</div>
+              </div>
+            </div>
+
+            <!-- Suggestion chips -->
+            <div class="suggestion-row">
+              <span class="suggestion-label">Try:</span>
+              <div class="chips" id="chips">
+                <button type="button" class="chip" data-value="Python Machine Learning Data Science">🧠 ML &amp; Python</button>
+                <button type="button" class="chip" data-value="React JavaScript Frontend Web Development">🌐 Web Dev</button>
+                <button type="button" class="chip" data-value="Deep Learning Neural Networks Computer Vision">🔬 Deep Learning</button>
+                <button type="button" class="chip" data-value="Cyber Security Ethical Hacking Penetration Testing">🔒 Security</button>
+                <button type="button" class="chip" data-value="DevOps Docker Kubernetes CI/CD">⚙️ DevOps</button>
+                <button type="button" class="chip" data-value="Blockchain Ethereum Solidity Web3">⛓️ Blockchain</button>
+              </div>
+            </div>
+
+            <!-- Top-N slider -->
+            <div class="slider-row">
+              <label class="slider-label" for="topN">
+                <i class="ph ph-list-numbers"></i>
+                Show top
+                <strong id="topNDisplay">5</strong>
+                results
+              </label>
+              <input
+                type="range"
+                id="topN"
+                name="top_n"
+                min="1"
+                max="10"
+                value="5"
+                class="top-n-slider"
+              />
+            </div>
+
+            <button type="submit" class="recommend-btn" id="recommendBtn">
+              <span class="btn-text">
+                <i class="ph ph-sparkle"></i>
+                Get Recommendations
+              </span>
+              <span class="btn-loader" hidden>
+                <span class="spinner"></span>
+                Analysing…
+              </span>
+            </button>
+
+          </form>
+        </div>
+
+        <!-- ============================================================
+             RESULTS AREA
+        ============================================================ -->
+        <div id="resultsArea" class="results-area" hidden>
+
+          <!-- Results header -->
+          <div class="results-header" id="resultsHeader"></div>
+
+          <!-- Cards grid -->
+          <div class="results-grid" id="resultsGrid"></div>
+
+        </div>
+
+        <!-- ============================================================
+             EMPTY STATE
+        ============================================================ -->
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon">🔍</div>
+          <h3 class="empty-title">No matches found</h3>
+          <p class="empty-desc">
+            We couldn't find courses for that query. Try using broader
+            keywords or different topic names.
+          </p>
+          <button class="empty-retry-btn" id="emptyRetryBtn">Try again</button>
+        </div>
+
+        <!-- ============================================================
+             ERROR STATE
+        ============================================================ -->
+        <div id="errorState" class="error-state" hidden>
+          <div class="error-icon">⚠️</div>
+          <h3 class="error-title" id="errorTitle">Something went wrong</h3>
+          <p class="error-desc" id="errorDesc">Please try again.</p>
+          <button class="empty-retry-btn" id="errorRetryBtn">Try again</button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       FOOTER
+  ====================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Course<span class="accent">AI</span></span>
+      </div>
+      <p class="footer-copy">
+        Built with Python · Flask · TF-IDF · Cosine Similarity<br />
+        <span class="footer-author">
+          Shivansh Pathak · AI Intern at DecodeLabs · Project 3
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================================================
+       RECOMMENDATION CARD TEMPLATE (cloned by JS)
+  ====================================================== -->
+  <template id="cardTemplate">
+    <article class="result-card glass-card">
+      <div class="card-header">
+        <div class="card-rank-badge">
+          <span class="rank-label">RANK</span>
+          <span class="rank-number">1</span>
+        </div>
+        <div class="card-badges">
+          <span class="cat-badge"></span>
+          <span class="diff-badge"></span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="card-icon-title">
+          <span class="card-cat-icon"></span>
+          <h3 class="card-title"></h3>
+        </div>
+
+        <p class="card-desc"></p>
+
+        <div class="card-meta">
+          <span class="meta-item">
+            <i class="ph ph-clock"></i>
+            <span class="meta-duration"></span>
+          </span>
+          <span class="meta-item">
+            <i class="ph ph-user"></i>
+            <span class="meta-instructor"></span>
+          </span>
+          <span class="meta-item meta-rating">
+            <i class="ph ph-star-fill"></i>
+            <span class="meta-rating-val"></span>
+          </span>
+        </div>
+
+        <div class="skills-row">
+          <!-- skill tags injected here -->
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="similarity-block">
+          <div class="similarity-labels">
+            <span class="match-label"></span>
+            <span class="similarity-pct"></span>
+          </div>
+          <div class="similarity-bar-track">
+            <div class="similarity-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <!-- JavaScript -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
